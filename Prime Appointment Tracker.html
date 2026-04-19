@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Mobile Detailing</title>
+<style>
+/* ── Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:   #080808;
+  --s1:   #0f0f0f;
+  --s2:   #161616;
+  --s3:   #1e1e1e;
+  --bd:   #242424;
+  --bd2:  #303030;
+  --tx:   #f2f2f2;
+  --t2:   #888;
+  --t3:   #4a4a4a;
+  /* blue palette */
+  --b1:   #3b82f6;
+  --b2:   #60a5fa;
+  --b3:   #93c5fd;
+  --b4:   #1d4ed8;
+  --b5:   #bfdbfe;
+  --bd1:  #3b82f614;
+  --bd2b: #3b82f628;
+  /* glow */
+  --glow-sm:  0 0 12px rgba(59,130,246,0.18);
+  --glow-md:  0 0 24px rgba(59,130,246,0.22);
+  --glow-lg:  0 0 40px rgba(59,130,246,0.18);
+  --shadow:   0 2px 12px rgba(0,0,0,0.5);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.6);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bd2); border-radius: 2px; }
+
+/* ── Header ────────────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 58px;
+  background: linear-gradient(180deg, #141414 0%, #0f0f0f 100%);
+  border-bottom: 1px solid var(--bd);
+  box-shadow: 0 1px 0 #ffffff06, var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, var(--b2) 0%, var(--b4) 100%);
+  box-shadow: var(--glow-sm), inset 0 1px 0 rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+
+.logo-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.logo-name em {
+  font-style: normal;
+  color: var(--b2);
+  text-shadow: var(--glow-sm);
+}
+
+.logo-tagline {
+  font-size: 10px;
+  color: var(--t3);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--s2);
+  border: 1px solid var(--bd);
+  padding: 3px;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t2);
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: color 0.12s;
+  white-space: nowrap;
+}
+
+.nav-tab svg { opacity: 0.6; }
+.nav-tab:hover { color: var(--tx); }
+.nav-tab:hover svg { opacity: 1; }
+
+.nav-tab.active {
+  background: linear-gradient(135deg, var(--b1) 0%, var(--b4) 100%);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--glow-sm);
+}
+
+.nav-tab.active svg { opacity: 1; }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: background 0.12s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--b2) 0%, var(--b1) 50%, var(--b4) 100%);
+  background-size: 200% auto;
+  color: #fff;
+  box-shadow: var(--glow-sm), inset 0 1px 0 rgba(255,255,255,0.12);
+  transition: background-position 0.3s, box-shadow 0.2s, transform 0.1s;
+}
+.btn-primary:hover {
+  background-position: right center;
+  box-shadow: var(--glow-md), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--t2);
+  border: 1px solid var(--bd);
+}
+.btn-ghost:hover { background: var(--s2); color: var(--tx); }
+
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+
+/* ── App shell ──────────────────────────────────────────────────── */
+.app { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ── Views ──────────────────────────────────────────────────────── */
+.view { display: none; flex-direction: column; gap: 0; flex: 1; overflow-y: auto; }
+.view.active { display: flex; }
+
+/* ── Page padding ──────────────────────────────────────────────── */
+.page-inner { max-width: 1200px; width: 100%; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Stats ──────────────────────────────────────────────────────── */
+.stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--bd); border: 1px solid var(--bd); }
+
+.stat-box {
+  background: linear-gradient(160deg, #141414 0%, #0f0f0f 100%);
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+
+.stat-box:hover { background: linear-gradient(160deg, #181818 0%, #131313 100%); }
+
+.stat-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+}
+
+.stat-box::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.stat-box.s-today::after   { background: linear-gradient(90deg, var(--b2), transparent); box-shadow: 0 0 10px var(--b2); }
+.stat-box.s-revenue::after { background: linear-gradient(90deg, var(--b3), transparent); box-shadow: 0 0 10px var(--b3); }
+.stat-box.s-sched::after   { background: linear-gradient(90deg, var(--b1), transparent); box-shadow: 0 0 10px var(--b1); }
+.stat-box.s-done::after    { background: linear-gradient(90deg, var(--b3), transparent); box-shadow: 0 0 10px var(--b3); }
+.stat-box.s-cancel::after  { background: linear-gradient(90deg, var(--t3), transparent); }
+
+.stat-lbl { font-size: 10px; font-weight: 700; color: var(--t3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.stat-num { font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; }
+.stat-sub { font-size: 11px; color: var(--t3); margin-top: 6px; }
+
+.stat-box.s-today   .stat-num { color: var(--b2); text-shadow: 0 0 20px rgba(96,165,250,0.4); }
+.stat-box.s-revenue .stat-num { color: var(--b3); text-shadow: 0 0 20px rgba(147,197,253,0.35); }
+.stat-box.s-sched   .stat-num { color: var(--b1); text-shadow: 0 0 20px rgba(59,130,246,0.4); }
+.stat-box.s-done    .stat-num { color: var(--b3); text-shadow: 0 0 20px rgba(147,197,253,0.35); }
+.stat-box.s-cancel  .stat-num { color: var(--t2); }
+
+/* ── Today Banner ───────────────────────────────────────────────── */
+.today-banner {
+  background: var(--bd1);
+  border: 1px solid var(--bd2b);
+  border-left: 3px solid var(--b1);
+  padding: 14px 20px;
+  display: none;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.today-banner.show { display: flex; }
+
+.today-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--b2);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.today-pills { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+
+.today-pill {
+  background: var(--s2);
+  border: 1px solid var(--bd);
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.12s;
+}
+
+.today-pill:hover { border-color: var(--b1); }
+.today-pill .tp-time { color: var(--b2); font-weight: 700; font-size: 12px; }
+.today-pill .tp-name { font-weight: 600; }
+.today-pill .tp-svc  { color: var(--t2); }
+
+/* ── Toolbar ────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--s1);
+  border: 1px solid var(--bd);
+  border-top: none;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.search-wrap { flex: 1; min-width: 160px; position: relative; }
+.search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--t3); pointer-events: none; }
+
+input[type=text], input[type=date], input[type=time],
+input[type=tel], input[type=number], input[type=email],
+select, textarea {
+  background: var(--s3);
+  border: 1px solid var(--bd);
+  color: var(--tx);
+  font-size: 13px;
+  padding: 8px 11px;
+  outline: none;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color 0.12s;
+}
+
+input:focus, select:focus, textarea:focus { border-color: var(--b1); }
+input::placeholder, textarea::placeholder { color: var(--t3); }
+select option { background: var(--s3); }
+
+.search-field { padding-left: 32px; }
+
+.fsel { width: auto; min-width: 130px; }
+
+.status-tabs {
+  display: flex;
+  gap: 0;
+  background: var(--s3);
+  border: 1px solid var(--bd);
+}
+
+.stab {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--t2);
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: all 0.12s;
+  white-space: nowrap;
+  border-right: 1px solid var(--bd);
+}
+
+.stab:last-child { border-right: none; }
+.stab:hover { color: var(--tx); background: var(--s2); }
+.stab.active { background: linear-gradient(135deg, var(--b1) 0%, var(--b4) 100%); color: #fff; font-weight: 600; box-shadow: var(--glow-sm); }
+
+/* ── Jobs list ──────────────────────────────────────────────────── */
+.jobs-list { display: flex; flex-direction: column; gap: 1px; background: var(--bd); }
+
+.job-card {
+  background: var(--s1);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: stretch;
+  transition: background 0.15s, box-shadow 0.15s;
+  border-left: 3px solid transparent;
+  cursor: default;
+  position: relative;
+}
+
+.job-card:hover {
+  background: var(--s2);
+  z-index: 1;
+}
+
+.job-card.st-scheduled   { border-left-color: var(--b1); }
+.job-card.st-scheduled:hover { box-shadow: -1px 0 12px rgba(59,130,246,0.25); }
+.job-card.st-in-progress { border-left-color: var(--b2); }
+.job-card.st-in-progress:hover { box-shadow: -1px 0 12px rgba(96,165,250,0.25); }
+.job-card.st-completed   { border-left-color: var(--t3); }
+.job-card.st-cancelled   { border-left-color: var(--bd2); opacity: 0.55; }
+.job-card.st-no-show     { border-left-color: var(--bd2); opacity: 0.45; }
+
+.job-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px;
+  border-right: 1px solid var(--bd);
+  background: linear-gradient(180deg, #161616 0%, #111111 100%);
+  flex-shrink: 0;
+}
+
+.jd-mon { font-size: 9px; font-weight: 700; color: var(--b2); text-transform: uppercase; letter-spacing: 1.2px; }
+.jd-day { font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; }
+.jd-time { font-size: 10px; color: var(--t3); margin-top: 4px; font-weight: 500; }
+
+.job-body {
+  padding: 14px 16px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+}
+
+.job-row1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.job-name { font-size: 14px; font-weight: 700; }
+.job-vehicle { font-size: 12px; color: var(--t2); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid transparent;
+}
+
+.b-scheduled   { background: var(--bd1); color: var(--b2); border-color: var(--bd2b); }
+.b-in-progress { background: #60a5fa18; color: var(--b2); border-color: #60a5fa30; }
+.b-completed   { background: #93c5fd12; color: var(--b3); border-color: #93c5fd25; }
+.b-cancelled   { background: #ffffff08; color: var(--t2); border-color: var(--bd); }
+.b-no-show     { background: #ffffff05; color: var(--t3); border-color: var(--bd); }
+.b-paid        { background: #93c5fd12; color: var(--b3); border-color: #93c5fd25; }
+.b-deposit     { background: var(--bd1); color: var(--b2); border-color: var(--bd2b); }
+.b-cash        { background: #93c5fd12; color: var(--b3); border-color: #93c5fd25; }
+
+.job-row2 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+.svc-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--bd2b);
+  color: var(--b2);
+  background: var(--bd1);
+}
+
+.job-detail { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--t2); }
+.job-price  { font-size: 15px; font-weight: 800; color: var(--b3); }
+.job-notes  { font-size: 11px; color: var(--t3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 420px; }
+
+.job-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 16px;
+  flex-shrink: 0;
+}
+
+.ibtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--bd);
+  color: var(--t3);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.ibtn:hover          { background: var(--s3); color: var(--tx); border-color: var(--bd2); }
+.ibtn.i-go:hover     { background: var(--bd1); color: var(--b2); border-color: var(--bd2b); }
+.ibtn.i-done:hover   { background: #93c5fd12; color: var(--b3); border-color: #93c5fd40; }
+.ibtn.i-del:hover    { background: #1e3a8a25; color: var(--b2); border-color: #1e3a8a50; }
+
+/* ── Empty state ────────────────────────────────────────────────── */
+.empty {
+  text-align: center;
+  padding: 72px 24px;
+  background: var(--s1);
+  border: 1px solid var(--bd);
+  border-top: none;
+}
+.empty-icon  { font-size: 40px; margin-bottom: 12px; }
+.empty-title { font-size: 15px; font-weight: 700; color: var(--tx); margin-bottom: 6px; }
+.empty-sub   { font-size: 13px; color: var(--t3); }
+
+/* ── CALENDAR VIEW ──────────────────────────────────────────────── */
+.cal-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.cal-main {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--bd);
+  overflow: hidden;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--s1);
+  border-bottom: 1px solid var(--bd);
+  flex-shrink: 0;
+}
+
+.cal-month-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.cal-month-title span { color: var(--b2); }
+
+.cal-nav { display: flex; gap: 4px; }
+
+.cal-nav-btn {
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--s2);
+  border: 1px solid var(--bd);
+  color: var(--t2);
+  cursor: pointer;
+  transition: all 0.12s;
+  font-size: 16px;
+  font-family: inherit;
+}
+.cal-nav-btn:hover { background: var(--s3); color: var(--tx); border-color: var(--bd2); }
+
+.cal-today-btn {
+  padding: 0 12px;
+  height: 30px;
+  display: flex; align-items: center;
+  background: var(--s2);
+  border: 1px solid var(--bd);
+  color: var(--t2);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.12s;
+}
+.cal-today-btn:hover { background: var(--bd1); color: var(--b2); border-color: var(--bd2b); }
+
+.cal-days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--s2);
+  border-bottom: 1px solid var(--bd);
+  flex-shrink: 0;
+}
+
+.cal-day-hdr {
+  text-align: center;
+  padding: 8px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--t3);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.cal-cell {
+  border-right: 1px solid var(--bd);
+  border-bottom: 1px solid var(--bd);
+  padding: 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: relative;
+}
+
+.cal-cell:nth-child(7n) { border-right: none; }
+
+.cal-cell:hover { background: var(--s2); }
+.cal-cell.other-month { opacity: 0.3; }
+.cal-cell.today { background: linear-gradient(160deg, #3b82f614 0%, #1d4ed808 100%); box-shadow: inset 0 0 0 1px #3b82f628; }
+.cal-cell.today .cal-cell-num { color: var(--b2); text-shadow: 0 0 10px rgba(96,165,250,0.5); }
+.cal-cell.selected { background: linear-gradient(160deg, #3b82f622 0%, #1d4ed812 100%); box-shadow: inset 0 0 0 1px #3b82f640; }
+.cal-cell.selected .cal-cell-num { color: var(--b2); }
+
+.cal-cell-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--t2);
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.cal-cell.today .cal-cell-num::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--b2);
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: middle;
+  margin-bottom: 1px;
+}
+
+.cal-job-pip {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-left: 2px solid var(--b1);
+  background: var(--bd1);
+  color: var(--b3);
+}
+
+.cal-job-pip.st-in-progress { border-left-color: var(--b2); background: #60a5fa12; }
+.cal-job-pip.st-completed   { border-left-color: var(--t3); background: var(--s2); color: var(--t2); }
+.cal-job-pip.st-cancelled   { border-left-color: var(--bd2); background: var(--s2); color: var(--t3); opacity: 0.7; }
+
+.cal-more {
+  font-size: 10px;
+  color: var(--t3);
+  padding: 1px 4px;
+}
+
+/* ── Day panel ──────────────────────────────────────────────────── */
+.day-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--s1);
+}
+
+.day-panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--bd);
+  flex-shrink: 0;
+}
+
+.day-panel-date {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.day-panel-date span { color: var(--b2); }
+
+.day-panel-sub {
+  font-size: 12px;
+  color: var(--t2);
+}
+
+.day-panel-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+.day-job-card {
+  background: var(--s2);
+  border: 1px solid var(--bd);
+  border-left: 3px solid var(--b1);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.day-job-card:hover { background: var(--s3); border-color: var(--b1); }
+.day-job-card.st-in-progress { border-left-color: var(--b2); }
+.day-job-card.st-completed   { border-left-color: var(--t3); }
+.day-job-card.st-cancelled   { border-left-color: var(--bd2); opacity: 0.6; }
+
+.djc-time  { font-size: 11px; font-weight: 700; color: var(--b2); margin-bottom: 4px; }
+.djc-name  { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.djc-info  { font-size: 11px; color: var(--t2); }
+.djc-row   { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.djc-price { font-size: 13px; font-weight: 800; color: var(--b3); }
+
+.djc-actions { display: flex; gap: 4px; margin-top: 8px; }
+
+.day-panel-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--t3);
+}
+
+.day-panel-empty-icon  { font-size: 32px; margin-bottom: 8px; }
+.day-panel-empty-text  { font-size: 13px; }
+
+.day-panel-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--bd);
+  flex-shrink: 0;
+}
+
+/* ── Overview: week strip ───────────────────────────────────────── */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: var(--bd);
+  border: 1px solid var(--bd);
+}
+
+.week-day {
+  background: var(--s1);
+  padding: 12px 10px;
+  cursor: pointer;
+  transition: background 0.1s;
+  min-height: 70px;
+}
+
+.week-day:hover { background: var(--s2); }
+.week-day.today-wd { background: linear-gradient(160deg, #3b82f614 0%, #1d4ed808 100%); box-shadow: inset 0 0 0 1px #3b82f630; }
+
+.wd-label { font-size: 10px; font-weight: 700; color: var(--t3); text-transform: uppercase; letter-spacing: 0.6px; }
+.wd-num   { font-size: 20px; font-weight: 800; line-height: 1; margin: 3px 0 6px; letter-spacing: -1px; }
+.week-day.today-wd .wd-num { color: var(--b2); }
+
+.wd-dots { display: flex; gap: 3px; flex-wrap: wrap; }
+.wd-dot  { width: 6px; height: 6px; background: var(--b1); }
+.wd-dot.done { background: var(--t3); }
+
+/* ── Overview: upcoming list ────────────────────────────────────── */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 10px;
+}
+
+.section-title { font-size: 12px; font-weight: 700; color: var(--t2); text-transform: uppercase; letter-spacing: 0.8px; }
+
+/* ── Modal ──────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+
+.overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: linear-gradient(180deg, #141414 0%, #0f0f0f 100%);
+  border: 1px solid var(--bd2);
+  border-top: 2px solid var(--b2);
+  padding: 0;
+  width: 600px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  transform: translateY(10px) scale(0.99);
+  transition: transform 0.2s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: var(--glow-md), 0 32px 80px rgba(0,0,0,0.8);
+}
+.overlay.open .modal { transform: none; }
+
+.overlay.open .modal { transform: none; }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--bd);
+}
+
+.modal-title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+.modal-title em { font-style: normal; color: var(--b2); }
+
+.xbtn {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--s2);
+  border: 1px solid var(--bd);
+  color: var(--t2);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.xbtn:hover { background: var(--s3); color: var(--tx); }
+
+.modal-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 0; }
+
+.modal-section { margin-bottom: 20px; }
+
+.modal-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--b2);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bd);
+  margin-bottom: 14px;
+  text-shadow: 0 0 12px rgba(96,165,250,0.4);
+}
+
+.fgrid { display: grid; gap: 12px; }
+.fgrid.c2 { grid-template-columns: 1fr 1fr; }
+.fgrid.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.fgrid.c1 { grid-template-columns: 1fr; }
+
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fl { font-size: 11px; font-weight: 600; color: var(--t2); text-transform: uppercase; letter-spacing: 0.5px; }
+
+textarea { resize: vertical; min-height: 72px; }
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--bd);
+  background: var(--s2);
+}
+
+/* ── Toast ──────────────────────────────────────────────────────── */
+.toasts {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toast {
+  background: var(--s2);
+  border: 1px solid var(--bd2);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  animation: tin .18s ease, tout .3s ease 2.7s forwards;
+  max-width: 280px;
+  border-left: 3px solid var(--b1);
+}
+
+.toast.ok  { border-left-color: var(--b3); color: var(--b3); }
+.toast.err { border-left-color: var(--b4); color: var(--b2); }
+.toast.inf { border-left-color: var(--b2); color: var(--b2); }
+
+@keyframes tin  { from { opacity:0; transform:translateX(12px); } to { opacity:1; transform:none; } }
+@keyframes tout { to   { opacity:0; transform:translateX(12px); } }
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .cal-layout { grid-template-columns: 1fr; }
+  .day-panel { border-top: 1px solid var(--bd); border-right: none; max-height: 340px; }
+}
+
+@media (max-width: 800px) {
+  .stats-row { grid-template-columns: repeat(3, 1fr); }
+  .header-center { display: none; }
+  .job-card { grid-template-columns: 60px 1fr auto; }
+  .fgrid.c3 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .page-inner { padding: 14px; }
+  .fgrid.c2, .fgrid.c3 { grid-template-columns: 1fr; }
+  .week-strip { grid-template-columns: repeat(7, 1fr); }
+  .wd-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">P</div>
+    <div>
+      <div class="logo-name"><em>Prime</em> Mobile Detailing</div>
+      <div class="logo-tagline">Appointment Tracker</div>
+    </div>
+  </div>
+
+  <div class="header-center">
+    <button class="nav-tab active" id="nt-overview" onclick="setView('overview')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Overview
+    </button>
+    <button class="nav-tab" id="nt-calendar" onclick="setView('calendar')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="1"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendar
+    </button>
+    <button class="nav-tab" id="nt-jobs" onclick="setView('jobs')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      All Jobs
+    </button>
+  </div>
+
+  <div class="header-right">
+    <button class="btn btn-primary" onclick="openModal()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      Book Job
+    </button>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- ════════════════════════════════════════
+       VIEW: OVERVIEW
+  ════════════════════════════════════════ -->
+  <div class="view active" id="view-overview">
+    <div class="page-inner">
+
+      <!-- Date Banner -->
+      <div id="date-banner" style="
+        background: linear-gradient(135deg, #141414 0%, #0f1a2e 50%, #0f0f0f 100%);
+        border: 1px solid var(--bd);
+        border-left: 3px solid var(--b2);
+        box-shadow: inset 0 0 60px rgba(59,130,246,0.04), var(--shadow);
+        padding: 22px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+      ">
+        <div style="position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(59,130,246,0.06) 0%,transparent 70%);pointer-events:none"></div>
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--b2);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;opacity:0.8">Today's Date</div>
+          <div id="current-date" style="font-size:24px;font-weight:800;letter-spacing:-0.8px;line-height:1;text-shadow:0 0 30px rgba(96,165,250,0.2)"></div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Current Time</div>
+          <div id="current-time" style="font-size:18px;font-weight:700;color:var(--b2);letter-spacing:-0.5px;font-variant-numeric:tabular-nums"></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-box s-today">
+          <div class="stat-lbl">Today's Jobs</div>
+          <div class="stat-num" id="sv-today">0</div>
+          <div class="stat-sub" id="sv-today-rev"></div>
+        </div>
+        <div class="stat-box s-sched">
+          <div class="stat-lbl">Upcoming</div>
+          <div class="stat-num" id="sv-sched">0</div>
+          <div class="stat-sub">jobs booked</div>
+        </div>
+        <div class="stat-box s-done">
+          <div class="stat-lbl">Completed</div>
+          <div class="stat-num" id="sv-done">0</div>
+          <div class="stat-sub" id="sv-done-sub"></div>
+        </div>
+        <div class="stat-box s-cancel">
+          <div class="stat-lbl">Cancelled</div>
+          <div class="stat-num" id="sv-cancel">0</div>
+          <div class="stat-sub">this month</div>
+        </div>
+        <div class="stat-box s-revenue">
+          <div class="stat-lbl">Total Revenue</div>
+          <div class="stat-num" id="sv-rev">$0</div>
+          <div class="stat-sub">completed jobs</div>
+        </div>
+      </div>
+
+      <!-- Today banner -->
+      <div class="today-banner" id="today-banner">
+        <div class="today-lbl">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          On the schedule today
+        </div>
+        <div class="today-pills" id="today-pills"></div>
+      </div>
+
+      <!-- This week -->
+      <div>
+        <div class="section-head">
+          <div class="section-title">This Week</div>
+          <button class="btn btn-ghost btn-sm" onclick="setView('calendar')">View Calendar →</button>
+        </div>
+        <div class="week-strip" id="week-strip"></div>
+      </div>
+
+      <!-- Upcoming jobs -->
+      <div>
+        <div class="section-head">
+          <div class="section-title">Upcoming Jobs</div>
+          <button class="btn btn-ghost btn-sm" onclick="setView('jobs')">All Jobs →</button>
+        </div>
+        <div class="jobs-list" id="overview-jobs"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       VIEW: CALENDAR
+  ════════════════════════════════════════ -->
+  <div class="view" id="view-calendar">
+    <div class="cal-layout">
+
+      <!-- Calendar grid -->
+      <div class="cal-main">
+        <div class="cal-header">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+            <button class="cal-today-btn" onclick="calToday()">Today</button>
+            <button class="cal-nav-btn" onclick="calNext()">›</button>
+          </div>
+          <div class="cal-month-title" id="cal-title"></div>
+          <button class="btn btn-primary btn-sm" onclick="openModal()">+ Book Job</button>
+        </div>
+        <div class="cal-days-header" id="cal-days-hdr"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+
+      <!-- Day detail panel -->
+      <div class="day-panel">
+        <div class="day-panel-header">
+          <div class="day-panel-date" id="dp-date">Select a day</div>
+          <div class="day-panel-sub" id="dp-sub"></div>
+        </div>
+        <div class="day-panel-body" id="dp-body"></div>
+        <div class="day-panel-footer">
+          <button class="btn btn-primary" style="width:100%" onclick="openModalOnDate()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Book Job for This Day
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       VIEW: ALL JOBS
+  ════════════════════════════════════════ -->
+  <div class="view" id="view-jobs">
+    <div style="background:var(--s1);border-bottom:1px solid var(--bd)">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-field" type="text" id="search" placeholder="Search customer, vehicle, address…" oninput="renderJobsList()">
+        </div>
+        <select class="fsel" id="svc-filter" onchange="renderJobsList()">
+          <option value="">All Services</option>
+          <option value="full">Full Detail</option>
+          <option value="interior">Interior Only</option>
+          <option value="exterior">Exterior Only</option>
+          <option value="other">Other</option>
+        </select>
+        <select class="fsel" id="sort-sel" onchange="renderJobsList()">
+          <option value="date-asc">Date ↑</option>
+          <option value="date-desc">Date ↓</option>
+          <option value="price-desc">Price ↓</option>
+        </select>
+        <div class="status-tabs">
+          <button class="stab active" onclick="setTab('all',this)">All</button>
+          <button class="stab" onclick="setTab('scheduled',this)">Scheduled</button>
+          <button class="stab" onclick="setTab('in-progress',this)">In Progress</button>
+          <button class="stab" onclick="setTab('completed',this)">Completed</button>
+          <button class="stab" onclick="setTab('cancelled',this)">Cancelled</button>
+        </div>
+      </div>
+    </div>
+    <div class="jobs-list" id="all-jobs-list"></div>
+  </div>
+
+</div>
+
+<!-- ── BOOKING MODAL ── -->
+<div class="overlay" id="overlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title"><em>Prime</em> — Book a Job</div>
+      <button class="xbtn" onclick="closeModal()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+
+      <div class="modal-section">
+        <div class="modal-section-title">Customer</div>
+        <div class="fgrid c3">
+          <div class="fg"><label class="fl">Name *</label><input type="text" id="f-cname" placeholder="John Smith"></div>
+          <div class="fg"><label class="fl">Phone *</label><input type="tel" id="f-phone" placeholder="(555) 000-0000"></div>
+          <div class="fg"><label class="fl">Email</label><input type="email" id="f-email" placeholder="john@email.com"></div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Vehicle</div>
+        <div class="fgrid c1">
+          <div class="fg"><label class="fl">Car</label><input type="text" id="f-vehicle" placeholder="e.g. 2022 BMW X5 Black"></div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Job Details</div>
+        <div class="fgrid c2">
+          <div class="fg"><label class="fl">Date *</label><input type="date" id="f-date"></div>
+          <div class="fg"><label class="fl">Time *</label><input type="time" id="f-time"></div>
+        </div>
+        <div class="fgrid c2" style="margin-top:12px">
+          <div class="fg"><label class="fl">Service *</label>
+            <select id="f-service">
+              <option value="full">Full Detail</option>
+              <option value="interior">Interior Only</option>
+              <option value="exterior">Exterior Only</option>
+              <option value="other">Other / Custom</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">Price ($)</label><input type="number" id="f-price" placeholder="150" min="0"></div>
+        </div>
+        <div class="fgrid c1" style="margin-top:12px">
+          <div class="fg"><label class="fl">Service Address</label><input type="text" id="f-address" placeholder="123 Main St, Atlanta, GA"></div>
+        </div>
+        <div class="fgrid c2" style="margin-top:12px">
+          <div class="fg"><label class="fl">Status</label>
+            <select id="f-status">
+              <option value="scheduled">Scheduled</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="no-show">No Show</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">Payment</label>
+            <select id="f-paid">
+              <option value="unpaid">Unpaid</option>
+              <option value="deposit">Deposit Paid</option>
+              <option value="paid">Paid in Full</option>
+              <option value="cash">Cash Paid</option>
+            </select>
+          </div>
+        </div>
+        <div class="fgrid c1" style="margin-top:12px">
+          <div class="fg"><label class="fl">Notes</label><textarea id="f-notes" placeholder="Special requests, access instructions, condition notes…"></textarea></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveJob()">Save Job</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════════════
+if (localStorage.getItem('prime_version') !== 'v2') {
+  localStorage.removeItem('prime_detail_jobs');
+  localStorage.setItem('prime_version', 'v2');
+}
+let jobs = JSON.parse(localStorage.getItem('prime_detail_jobs') || '[]');
+let editId = null;
+let statusTab = 'all';
+let currentView = 'overview';
+let selectedDate = null;
+let calY, calM;
+
+const NOW = new Date();
+calY = NOW.getFullYear();
+calM = NOW.getMonth();
+selectedDate = toDateStr(NOW);
+
+function uid()  { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+function save() { localStorage.setItem('prime_detail_jobs', JSON.stringify(jobs)); }
+function toDateStr(d) { return d.toISOString().slice(0, 10); }
+function todayStr()   { return toDateStr(new Date()); }
+
+
+// ════════════════════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════════════════════
+const SVC = { full:'Full Detail', interior:'Interior Only', exterior:'Exterior Only', ceramic:'Ceramic Coating', paint:'Paint Correction', other:'Other' };
+const svcLabel = s => SVC[s] || s;
+
+function fmtDate(s) {
+  const [y,m,d] = s.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+function fmtDateLong(s) {
+  const [y,m,d] = s.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+}
+function fmtMon(s) {
+  const [y,m,d] = s.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short'}).toUpperCase();
+}
+function fmtDay(s) { return String(+s.split('-')[2]); }
+function fmtTime(s) {
+  if (!s) return '';
+  const [h,m] = s.split(':').map(Number);
+  return `${(h%12)||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`;
+}
+function fmtPrice(p) { return p ? '$'+Number(p).toLocaleString() : '—'; }
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function vehicleStr(j) { return j.vehicle || 'Unknown Vehicle'; }
+
+function statusClass(s) { return 'st-'+s; }
+function badgeClass(s) { return 'b-'+s; }
+
+// ════════════════════════════════════════════════════════
+// VIEW SWITCHING
+// ════════════════════════════════════════════════════════
+function setView(v) {
+  currentView = v;
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.getElementById('nt-'+v).classList.add('active');
+
+  if (v === 'overview')  renderOverview();
+  if (v === 'calendar')  renderCalendar();
+  if (v === 'jobs')      renderJobsList();
+}
+
+// ════════════════════════════════════════════════════════
+// OVERVIEW
+// ════════════════════════════════════════════════════════
+function renderOverview() {
+  updateStats();
+  renderTodayBanner();
+  renderWeekStrip();
+  renderOverviewJobs();
+}
+
+function updateStats() {
+  const today = todayStr();
+  const thisMonth = today.slice(0,7);
+  let todayCnt=0, todayRev=0, rev=0, sched=0, done=0, doneRev=0, cancel=0;
+
+  jobs.forEach(j => {
+    const p = Number(j.price)||0;
+    if (j.date===today) todayCnt++;
+    if (j.status==='completed') { rev+=p; done++; doneRev+=p; }
+    if (j.status==='scheduled'||j.status==='in-progress') sched++;
+    if (j.status==='cancelled' && j.date.startsWith(thisMonth)) cancel++;
+  });
+
+  document.getElementById('sv-today').textContent    = todayCnt;
+  document.getElementById('sv-today-rev').textContent = jobs.filter(j=>j.date===today&&j.status==='completed').reduce((a,j)=>a+(Number(j.price)||0),0) ? `$${jobs.filter(j=>j.date===today&&j.status==='completed').reduce((a,j)=>a+(Number(j.price)||0),0).toLocaleString()} earned` : 'No earnings yet';
+  document.getElementById('sv-rev').textContent      = '$'+rev.toLocaleString();
+  document.getElementById('sv-sched').textContent    = sched;
+  document.getElementById('sv-done').textContent     = done;
+  document.getElementById('sv-done-sub').textContent = done ? `$${doneRev.toLocaleString()} total` : '';
+  document.getElementById('sv-cancel').textContent   = cancel;
+}
+
+function renderTodayBanner() {
+  const today = todayStr();
+  const todayJobs = jobs.filter(j=>j.date===today).sort((a,b)=>a.time.localeCompare(b.time));
+  const banner = document.getElementById('today-banner');
+  const pills  = document.getElementById('today-pills');
+
+  if (!todayJobs.length) { banner.classList.remove('show'); return; }
+  banner.classList.add('show');
+
+  pills.innerHTML = todayJobs.map(j => `
+    <div class="today-pill" onclick="editJob('${j.id}')">
+      <span class="tp-time">${fmtTime(j.time)}</span>
+      <span class="tp-name">${esc(j.cname)}</span>
+      <span class="tp-svc">· ${svcLabel(j.service)}</span>
+      <span class="badge ${badgeClass(j.status)}">${j.status.replace('-',' ')}</span>
+    </div>`).join('');
+}
+
+function renderWeekStrip() {
+  const today = new Date();
+  const dayOfWeek = today.getDay();
+  const strip = document.getElementById('week-strip');
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let html = '';
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - dayOfWeek + i);
+    const ds = toDateStr(d);
+    const dayJobs = jobs.filter(j => j.date === ds);
+    const isToday = ds === toDateStr(today);
+
+    const dots = dayJobs.slice(0,5).map(j =>
+      `<div class="wd-dot${j.status==='completed'?' done':''}"></div>`
+    ).join('');
+
+    html += `
+      <div class="week-day${isToday?' today-wd':''}" onclick="setView('calendar');setSelectedDate('${ds}')">
+        <div class="wd-label">${days[d.getDay()]}</div>
+        <div class="wd-num">${d.getDate()}</div>
+        <div class="wd-dots">${dots}</div>
+        ${dayJobs.length > 5 ? `<div style="font-size:10px;color:var(--t3);margin-top:3px">+${dayJobs.length-5}</div>` : ''}
+      </div>`;
+  }
+  strip.innerHTML = html;
+}
+
+function renderOverviewJobs() {
+  const today = todayStr();
+  const upcoming = jobs
+    .filter(j => j.date >= today && (j.status==='scheduled'||j.status==='in-progress'))
+    .sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time))
+    .slice(0, 8);
+
+  document.getElementById('overview-jobs').innerHTML = upcoming.length
+    ? upcoming.map(j => jobCardHTML(j)).join('')
+    : `<div class="empty"><div class="empty-icon">📅</div><div class="empty-title">No upcoming jobs</div><div class="empty-sub">Book a job to get started.</div></div>`;
+}
+
+// ════════════════════════════════════════════════════════
+// CALENDAR
+// ════════════════════════════════════════════════════════
+function renderCalendar() {
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const today = todayStr();
+
+  // Title
+  document.getElementById('cal-title').innerHTML =
+    `<span>${monthNames[calM]}</span> ${calY}`;
+
+  // Day headers
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  document.getElementById('cal-days-hdr').innerHTML =
+    days.map(d => `<div class="cal-day-hdr">${d}</div>`).join('');
+
+  // Grid
+  const firstDay   = new Date(calY, calM, 1).getDay();
+  const daysInMon  = new Date(calY, calM+1, 0).getDate();
+  const daysInPrev = new Date(calY, calM, 0).getDate();
+  const grid = document.getElementById('cal-grid');
+  let html = '';
+
+  for (let i = 0; i < 42; i++) {
+    let dn, ds, other = false;
+
+    if (i < firstDay) {
+      dn = daysInPrev - firstDay + i + 1;
+      const pm = calM === 0 ? 12 : calM;
+      const py = calM === 0 ? calY-1 : calY;
+      ds = `${py}-${String(pm).padStart(2,'0')}-${String(dn).padStart(2,'0')}`;
+      other = true;
+    } else if (i - firstDay < daysInMon) {
+      dn = i - firstDay + 1;
+      ds = `${calY}-${String(calM+1).padStart(2,'0')}-${String(dn).padStart(2,'0')}`;
+    } else {
+      dn = i - firstDay - daysInMon + 1;
+      const nm = calM === 11 ? 1 : calM+2;
+      const ny = calM === 11 ? calY+1 : calY;
+      ds = `${ny}-${String(nm).padStart(2,'0')}-${String(dn).padStart(2,'0')}`;
+      other = true;
+    }
+
+    const dayJobs = jobs.filter(j => j.date === ds).sort((a,b) => a.time.localeCompare(b.time));
+    const isToday    = ds === today;
+    const isSelected = ds === selectedDate;
+
+    const classes = ['cal-cell', other?'other-month':'', isToday?'today':'', isSelected?'selected':''].filter(Boolean).join(' ');
+
+    const pips = dayJobs.slice(0,3).map(j =>
+      `<div class="cal-job-pip ${statusClass(j.status)}" title="${esc(j.cname)} — ${svcLabel(j.service)}">${fmtTime(j.time)} ${esc(j.cname.split(' ')[0])}</div>`
+    ).join('');
+
+    const more = dayJobs.length > 3
+      ? `<div class="cal-more">+${dayJobs.length-3} more</div>` : '';
+
+    html += `<div class="${classes}" onclick="setSelectedDate('${ds}')">
+      <div class="cal-cell-num">${dn}</div>
+      ${pips}${more}
+    </div>`;
+  }
+
+  grid.innerHTML = html;
+  renderDayPanel();
+}
+
+function setSelectedDate(ds) {
+  selectedDate = ds;
+  // Sync cal view to correct month if needed
+  const [y, m] = ds.split('-').map(Number);
+  if (calY !== y || calM !== m-1) {
+    calY = y; calM = m-1;
+    renderCalendar();
+  } else {
+    document.querySelectorAll('.cal-cell').forEach(el => el.classList.remove('selected'));
+    // find and mark selected
+    renderCalendar();
+  }
+}
+
+function renderDayPanel() {
+  if (!selectedDate) return;
+  const dayJobs = jobs.filter(j => j.date === selectedDate).sort((a,b) => a.time.localeCompare(b.time));
+
+  document.getElementById('dp-date').innerHTML = fmtDateLong(selectedDate).replace(/(\w+ \d+)/, '<span>$1</span>');
+  document.getElementById('dp-sub').textContent = dayJobs.length
+    ? `${dayJobs.length} job${dayJobs.length>1?'s':''} — ${fmtPrice(dayJobs.reduce((a,j)=>a+(Number(j.price)||0),0))} total`
+    : 'No jobs booked';
+
+  const body = document.getElementById('dp-body');
+
+  if (!dayJobs.length) {
+    body.innerHTML = `
+      <div class="day-panel-empty">
+        <div class="day-panel-empty-icon">📅</div>
+        <div class="day-panel-empty-text">Nothing scheduled.<br>Tap below to book.</div>
+      </div>`;
+    return;
+  }
+
+  body.innerHTML = dayJobs.map(j => {
+    const canStart = j.status==='scheduled';
+    const canDone  = j.status==='scheduled'||j.status==='in-progress';
+    return `
+    <div class="day-job-card ${statusClass(j.status)}" onclick="editJob('${j.id}')">
+      <div class="djc-time">${fmtTime(j.time)} · <span class="badge ${badgeClass(j.status)}">${j.status.replace('-',' ')}</span></div>
+      <div class="djc-name">${esc(j.cname)}</div>
+      <div class="djc-info">${esc(vehicleStr(j))}${j.color?' · '+esc(j.color):''}</div>
+      <div class="djc-row">
+        <span style="font-size:11px;color:var(--t2)">${svcLabel(j.service)}</span>
+        <span class="djc-price">${fmtPrice(j.price)}</span>
+      </div>
+      ${j.notes?`<div style="font-size:11px;color:var(--t3);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(j.notes)}</div>`:''}
+      <div class="djc-actions" onclick="event.stopPropagation()">
+        ${canStart?`<button class="btn btn-ghost btn-sm" onclick="startJob('${j.id}')">▶ Start</button>`:''}
+        ${canDone ?`<button class="btn btn-primary btn-sm" onclick="completeJob('${j.id}')">✓ Done</button>`:''}
+        <button class="btn btn-ghost btn-sm" onclick="deleteJob('${j.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openModalOnDate() {
+  openModal(null, selectedDate);
+}
+
+function calPrev()  { calM--; if(calM<0){calM=11;calY--;} renderCalendar(); }
+function calNext()  { calM++; if(calM>11){calM=0;calY++;} renderCalendar(); }
+function calToday() { calY=NOW.getFullYear(); calM=NOW.getMonth(); selectedDate=todayStr(); renderCalendar(); }
+
+// ════════════════════════════════════════════════════════
+// JOBS LIST
+// ════════════════════════════════════════════════════════
+function renderJobsList() {
+  const q   = document.getElementById('search').value.toLowerCase().trim();
+  const sf  = document.getElementById('svc-filter').value;
+  const so  = document.getElementById('sort-sel').value;
+
+  let list = jobs.filter(j => {
+    if (statusTab !== 'all' && j.status !== statusTab) return false;
+    if (sf && j.service !== sf) return false;
+    if (q) {
+      const hay = [j.cname,j.phone,j.make,j.model,j.address,j.color,j.notes].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a,b) =>
+    so==='date-asc'   ? (a.date+a.time).localeCompare(b.date+b.time)  :
+    so==='date-desc'  ? (b.date+b.time).localeCompare(a.date+a.time)  :
+    so==='price-desc' ? (Number(b.price)||0)-(Number(a.price)||0) : 0
+  );
+
+  document.getElementById('all-jobs-list').innerHTML = list.length
+    ? list.map(j => jobCardHTML(j)).join('')
+    : `<div class="empty"><div class="empty-icon">🚗</div><div class="empty-title">No jobs found</div><div class="empty-sub">Try different filters.</div></div>`;
+}
+
+function setTab(status, el) {
+  statusTab = status;
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderJobsList();
+}
+
+// ════════════════════════════════════════════════════════
+// JOB CARD HTML (shared)
+// ════════════════════════════════════════════════════════
+function jobCardHTML(j) {
+  const canStart = j.status==='scheduled';
+  const canDone  = j.status==='scheduled'||j.status==='in-progress';
+  return `
+  <div class="job-card ${statusClass(j.status)}" id="card-${j.id}">
+    <div class="job-date">
+      <div class="jd-mon">${fmtMon(j.date)}</div>
+      <div class="jd-day">${fmtDay(j.date)}</div>
+      <div class="jd-time">${fmtTime(j.time)}</div>
+    </div>
+    <div class="job-body">
+      <div class="job-row1">
+        <div class="job-name">${esc(j.cname)}</div>
+        <div class="job-vehicle">${esc(vehicleStr(j))}${j.color?' · '+esc(j.color):''}</div>
+        <span class="badge ${badgeClass(j.status)}">${j.status.replace('-',' ')}</span>
+        ${j.paid==='paid'   ? `<span class="badge b-paid">✓ Paid</span>`:''}
+        ${j.paid==='cash'   ? `<span class="badge b-cash">💵 Cash</span>`:''}
+        ${j.paid==='deposit'? `<span class="badge b-deposit">Deposit</span>`:''}
+      </div>
+      <div class="job-row2">
+        <span class="svc-tag">${svcLabel(j.service)}</span>
+        ${j.address?`<span class="job-detail"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(j.address)}</span>`:''}
+        ${j.phone?`<span class="job-detail"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.9 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.91 6.91l1.09-1.09a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${esc(j.phone)}</span>`:''}
+        <span class="job-price">${fmtPrice(j.price)}</span>
+      </div>
+      ${j.notes?`<div class="job-notes">📝 ${esc(j.notes)}</div>`:''}
+    </div>
+    <div class="job-actions">
+      ${canStart?`<button class="ibtn i-go" onclick="startJob('${j.id}')" title="Start"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>`:''}
+      ${canDone ?`<button class="ibtn i-done" onclick="completeJob('${j.id}')" title="Complete"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>`:''}
+      <button class="ibtn" onclick="editJob('${j.id}')" title="Edit"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      <button class="ibtn i-del" onclick="deleteJob('${j.id}')" title="Delete"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════
+// ACTIONS
+// ════════════════════════════════════════════════════════
+function startJob(id) {
+  const j=jobs.find(j=>j.id===id); if(!j) return;
+  j.status='in-progress'; save(); rerender(); toast('Job started','inf');
+}
+
+function completeJob(id) {
+  const j=jobs.find(j=>j.id===id); if(!j) return;
+  j.status='completed'; if(j.paid==='unpaid') j.paid='paid';
+  save(); rerender(); toast('Job completed ✓','ok');
+}
+
+function editJob(id) { const j=jobs.find(j=>j.id===id); if(j) openModal(j); }
+
+function deleteJob(id) {
+  if(!confirm('Delete this job?')) return;
+  jobs=jobs.filter(j=>j.id!==id); save(); rerender(); toast('Job deleted','inf');
+}
+
+function rerender() {
+  if(currentView==='overview')  renderOverview();
+  if(currentView==='calendar')  renderCalendar();
+  if(currentView==='jobs')      renderJobsList();
+}
+
+// ════════════════════════════════════════════════════════
+// MODAL
+// ════════════════════════════════════════════════════════
+function openModal(j=null, prefillDate=null) {
+  editId = j ? j.id : null;
+  document.getElementById('modal-title').innerHTML = j ? '<em>Prime</em> — Edit Job' : '<em>Prime</em> — Book a Job';
+
+  document.getElementById('f-cname').value   = j?.cname   || '';
+  document.getElementById('f-phone').value   = j?.phone   || '';
+  document.getElementById('f-email').value   = j?.email   || '';
+  document.getElementById('f-vehicle').value = j?.vehicle || '';
+  document.getElementById('f-date').value    = j?.date    || prefillDate || todayStr();
+  document.getElementById('f-time').value    = j?.time    || '09:00';
+  document.getElementById('f-service').value = j?.service || 'full';
+  document.getElementById('f-price').value   = j?.price   || '';
+  document.getElementById('f-address').value = j?.address || '';
+  document.getElementById('f-status').value  = j?.status  || 'scheduled';
+  document.getElementById('f-paid').value    = j?.paid    || 'unpaid';
+  document.getElementById('f-notes').value   = j?.notes   || '';
+
+  document.getElementById('overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('f-cname').focus(),100);
+}
+
+function closeModal() { document.getElementById('overlay').classList.remove('open'); editId=null; }
+function overlayClick(e) { if(e.target===document.getElementById('overlay')) closeModal(); }
+
+function saveJob() {
+  const cname = document.getElementById('f-cname').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const date  = document.getElementById('f-date').value;
+  const time  = document.getElementById('f-time').value;
+
+  if (!cname) { toast('Customer name required','err'); document.getElementById('f-cname').focus(); return; }
+  if (!phone) { toast('Phone number required','err'); document.getElementById('f-phone').focus(); return; }
+  if (!date)  { toast('Date required','err'); return; }
+  if (!time)  { toast('Time required','err'); return; }
+
+  const job = {
+    id: editId||uid(), cname, phone,
+    email:   document.getElementById('f-email').value.trim(),
+    vehicle: document.getElementById('f-vehicle').value.trim(),
+    date, time,
+    service: document.getElementById('f-service').value,
+    price:   document.getElementById('f-price').value,
+    address: document.getElementById('f-address').value.trim(),
+    status:  document.getElementById('f-status').value,
+    paid:    document.getElementById('f-paid').value,
+    notes:   document.getElementById('f-notes').value.trim(),
+  };
+
+  if (editId) {
+    const i = jobs.findIndex(j=>j.id===editId);
+    if (i>-1) jobs[i]=job;
+    toast('Job updated','ok');
+  } else {
+    jobs.push(job);
+    // Auto-navigate calendar to the new job's date
+    if (currentView==='calendar') {
+      selectedDate = job.date;
+      const [y,m] = job.date.split('-').map(Number);
+      calY=y; calM=m-1;
+    }
+    toast('Job booked!','ok');
+  }
+
+  save(); closeModal(); rerender();
+}
+
+// ════════════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════════════
+function toast(msg, type='inf') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>el.remove(), 3100);
+}
+
+// ════════════════════════════════════════════════════════
+// KEYBOARD
+// ════════════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') closeModal();
+  const tag = document.activeElement.tagName;
+  if (e.key==='n' && !e.ctrlKey && !e.metaKey && tag!=='INPUT' && tag!=='TEXTAREA' && tag!=='SELECT') openModal();
+  if (e.key==='1' && !e.ctrlKey && tag!=='INPUT') setView('overview');
+  if (e.key==='2' && !e.ctrlKey && tag!=='INPUT') setView('calendar');
+  if (e.key==='3' && !e.ctrlKey && tag!=='INPUT') setView('jobs');
+});
+
+// ── Date banner ──
+function updateDateBanner() {
+  const now = new Date();
+  document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', {
+    weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+  });
+  document.getElementById('current-time').textContent = now.toLocaleTimeString('en-US', {
+    hour: 'numeric', minute: '2-digit', second: '2-digit'
+  });
+}
+updateDateBanner();
+setInterval(updateDateBanner, 1000);
+
+// ── Init ──
+renderOverview();
+</script>
+</body>
+</html>
